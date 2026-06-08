@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign in to Task Manager</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 400px; margin: 2rem auto; padding: 1rem; }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 0.25rem; font-weight: 500; }
+        input { width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { background: #007bff; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 4px; cursor: pointer; width: 100%; }
+        button:hover { background: #0056b3; }
+        .error { color: #dc3545; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+    <h1>Sign in</h1>
+    
+    {{ if .Error }}
+    <div class="error">{{ .Error }}</div>
+    {{ end }}
+
+    <form method="POST" action="/v1/auth/login">
+        <input type="hidden" name="client_id" value="{{ .ClientID }}">
+        <input type="hidden" name="redirect_uri" value="{{ .RedirectURI }}">
+        <input type="hidden" name="state" value="{{ .State }}">
+        {{ if .CodeChallenge }}
+        <input type="hidden" name="code_challenge" value="{{ .CodeChallenge }}">
+        {{ end }}
+
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required autocomplete="username">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required autocomplete="current-password">
+        </div>
+
+        <button type="submit">Sign in</button>
+    </form>
+
+    <p style="margin-top: 2rem; font-size: 0.9rem; color: #666;">
+        Войдя в систему, вы разрешаете этому приложению получить доступ к вашей учетной записи Task Manager.
+    </p>
+</body>
+</html>
