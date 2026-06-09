@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"taskmanager/internal/entity"
 	"taskmanager/internal/service"
-	"taskmanager/transport/dto"
+	"taskmanager/internal/transport/dto"
 )
 
 type BoardHandler struct {

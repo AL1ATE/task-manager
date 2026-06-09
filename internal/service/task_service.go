@@ -8,8 +8,8 @@ import (
 	"strings"
 	"taskmanager/internal/entity"
 	"taskmanager/internal/repository"
+	"taskmanager/internal/transport/dto"
 	"taskmanager/pkg/idgen"
-	"taskmanager/transport/dto"
 	"time"
 )
 

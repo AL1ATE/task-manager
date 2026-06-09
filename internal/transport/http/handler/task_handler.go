@@ -9,7 +9,7 @@ import (
 	"taskmanager/internal/auth"
 	"taskmanager/internal/entity"
 	"taskmanager/internal/service"
-	"taskmanager/transport/dto"
+	"taskmanager/internal/transport/dto"
 )
 
 type TaskHandler struct {

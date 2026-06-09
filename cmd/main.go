@@ -14,9 +14,9 @@ import (
 	"taskmanager/internal/db"
 	"taskmanager/internal/repository/postgres"
 	"taskmanager/internal/service"
+	router "taskmanager/internal/transport/http"
+	"taskmanager/internal/transport/http/handler"
 	"taskmanager/pkg/idgen"
-	router "taskmanager/transport/http"
-	"taskmanager/transport/http/handler"
 	"time"
 
 	"github.com/golang-migrate/migrate/v4"

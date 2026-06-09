@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"net/url"
 	"taskmanager/internal/auth"
-	"taskmanager/transport/dto"
+	"taskmanager/internal/transport/dto"
 )
 
 type AuthHandler struct {

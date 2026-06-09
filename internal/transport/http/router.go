@@ -2,7 +2,7 @@ package router
 
 import (
 	"net/http"
-	"taskmanager/transport/http/handler"
+	"taskmanager/internal/transport/http/handler"
 )
 
 func NewRouter(
